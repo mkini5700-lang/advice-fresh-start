@@ -16,9 +16,13 @@ import { join } from "node:path";
 const LINE =
   "Be gentle with yourself today and finish just one small thing — a fresh start is a kept promise, not a grand plan.";
 
-// The gate only accepts 1 to 120 characters, so refuse to write anything else.
+// The gate only accepts 1 to 120 characters on a single line, so refuse
+// to write anything else.
 if ([...LINE].length < 1 || [...LINE].length > 120) {
   throw new Error(`line is ${[...LINE].length} characters, not 1-120`);
+}
+if (LINE.includes("\n") || LINE.includes("\r")) {
+  throw new Error("line must be a single line, no line breaks");
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
